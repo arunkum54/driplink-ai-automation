@@ -1,0 +1,27 @@
+# dependencies / builds
+node_modules/
+dist/
+.next/
+out/
+coverage/
+
+# secrets — NEVER commit
+.env
+.env.*
+!.env.example
+.auth/
+
+# OS / editor junk
+.DS_Store
+__MACOSX/
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# runtime
+uploads/
+*.log
+npm-debug.log*
+
+# capture temp (final media in docs/media IS committed)
+docs/media/video/.tmp-**.zip

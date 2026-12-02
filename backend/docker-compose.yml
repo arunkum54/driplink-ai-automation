@@ -1,0 +1,71 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      target: production
+    image: driplink-backend:latest
+    container_name: driplink-api
+    restart: always
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env.production
+    depends_on:
+      redis:
+        condition: service_healthy   # ← API won't start until Redis is ready
+    volumes:
+      - uploads:/app/uploads
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - driplink
+
+  redis:
+    image: redis:7-alpine
+    container_name: driplink-redis-prod
+    restart: always
+    # Password protected — never run Redis without auth in production
+    command: redis-server --requirepass ${REDIS_PASSWORD} --save 60 1 --loglevel warning
+    volumes:
+      - redis_data:/data              # persists data across container restarts
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Redis must NOT be exposed to the internet — no ports mapping here
+    # Only reachable inside the driplink Docker network
+    networks:
+      - driplink
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  uploads:
+  redis_data:                         # ← new persistent volume for Redis
+
+networks:
+  driplink:
+    driver: bridge

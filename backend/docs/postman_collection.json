@@ -1,0 +1,442 @@
+{
+  "info": {
+    "name": "DripLink API",
+    "description": "Instagram AutoDM SaaS — complete API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "driplink-api-v1"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:3001/v1", "type": "string" },
+    { "key": "TOKEN", "value": "YOUR_SUPABASE_ACCESS_TOKEN", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{TOKEN}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:3001/health" } }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/profile/me" } }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{BASE_URL}}/profile/me" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"display_name\": \"Priya Sharma\", \"website\": \"https://priya.in\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Usage",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/profile/usage" } }
+        },
+        {
+          "name": "Update Language",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{BASE_URL}}/profile/language" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"language\": \"hi\"}" }
+          }
+        },
+        {
+          "name": "Complete Onboarding",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/profile/onboarding/complete" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"plan\": \"creator_pro\"}" }
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": { "method": "DELETE", "url": { "raw": "{{BASE_URL}}/profile/me" } }
+        }
+      ]
+    },
+    {
+      "name": "Instagram",
+      "item": [
+        {
+          "name": "Get Accounts",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/instagram/accounts" } }
+        },
+        {
+          "name": "Get OAuth URL",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/instagram/oauth/url" } }
+        },
+        {
+          "name": "Connect Account",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/instagram/accounts" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ig_username\": \"priyacreates\", \"follower_count\": 52000}"
+            }
+          }
+        },
+        {
+          "name": "Disconnect Account",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{BASE_URL}}/instagram/accounts/ACCOUNT_ID" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Automations",
+      "item": [
+        {
+          "name": "List Automations",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/automations?page=1&limit=20&status=active" }
+          }
+        },
+        {
+          "name": "Create Automation",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/automations" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"keyword\": \"LINK\", \"post_type\": \"Reel\", \"message_template\": \"Hey {name}! Here's the link 👉 https://priya.in\", \"follower_gate\": \"everyone\"}"
+            }
+          }
+        },
+        {
+          "name": "Toggle Automation",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/automations/AUTOMATION_ID/toggle" }
+          }
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/automations/AUTOMATION_ID/stats" }
+          }
+        },
+        {
+          "name": "Delete Automation",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{BASE_URL}}/automations/AUTOMATION_ID" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "List Leads",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/leads?page=1&limit=20" }
+          }
+        },
+        {
+          "name": "Lead Summary",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/leads/summary" } }
+        },
+        {
+          "name": "Export CSV",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/leads/export" } }
+        },
+        {
+          "name": "Create Lead",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/leads" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"follower@example.com\", \"name\": \"Anjali\", \"source_keyword\": \"LINK\"}"
+            }
+          }
+        },
+        {
+          "name": "Update Lead Status",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{BASE_URL}}/leads/LEAD_ID" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"status\": \"contacted\"}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Overview Stats",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/analytics/overview" } }
+        },
+        {
+          "name": "Timeline (14d)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/analytics/timeline?range=14d" }
+          }
+        },
+        {
+          "name": "Top Posts",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/analytics/top-posts?limit=10" }
+          }
+        },
+        {
+          "name": "Traffic Sources",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/analytics/traffic-sources" }
+          }
+        },
+        {
+          "name": "Track Event",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/analytics/events" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"event_type\": \"link_click\", \"post_ref\": \"Reel: morning routine\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Concierge",
+      "item": [
+        {
+          "name": "Get Knowledge Base",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/ai/knowledge-base" } }
+        },
+        {
+          "name": "Save Knowledge Base",
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "{{BASE_URL}}/ai/knowledge-base" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"faq_content\": \"Q: What camera?\\nA: Sony A7IV\\n\\nQ: Editing app?\\nA: Lightroom Mobile\", \"tone\": \"friendly\", \"ai_enabled\": true}"
+            }
+          }
+        },
+        {
+          "name": "Test AI Reply",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/ai/test-reply" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"question\": \"What camera do you use?\"}" }
+          }
+        },
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/ai/conversations?status=needs_review" }
+          }
+        },
+        {
+          "name": "Get AI Usage",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/ai/usage" } }
+        }
+      ]
+    },
+    {
+      "name": "Bio Page",
+      "item": [
+        {
+          "name": "Get Bio Page",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/bio" } }
+        },
+        {
+          "name": "Get Public Bio Page",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/bio/public/priyacreates" },
+            "auth": { "type": "noauth" }
+          }
+        },
+        {
+          "name": "Save Bio Page",
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "{{BASE_URL}}/bio" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"slug\": \"priyacreates\", \"display_name\": \"Priya Sharma\", \"bio\": \"Creator | Photographer\", \"theme\": \"minimal\", \"is_published\": true}"
+            }
+          }
+        },
+        {
+          "name": "Add Link",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/bio/links" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"label\": \"My Lightroom Presets\", \"url\": \"https://gumroad.com/l/presets\"}"
+            }
+          }
+        },
+        {
+          "name": "Reorder Links",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/bio/links/reorder" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"ordered_ids\": [\"uuid-1\", \"uuid-2\", \"uuid-3\"]}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "List Comments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/comments?page=1&limit=20" }
+          }
+        },
+        {
+          "name": "Comment Summary",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/comments/summary" } }
+        },
+        {
+          "name": "Like Comment",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/comments/COMMENT_ID/like" }
+          }
+        },
+        {
+          "name": "Hide Comment",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/comments/COMMENT_ID/hide" }
+          }
+        },
+        {
+          "name": "Trigger DM",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/comments/COMMENT_ID/trigger-dm" }
+          }
+        },
+        {
+          "name": "List Rules",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/comments/rules" } }
+        },
+        {
+          "name": "Create Rule",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/comments/rules" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trigger_type\": \"spam\", \"action_type\": \"hide\", \"description\": \"Auto-hide spam\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "List Reports",
+          "request": { "method": "GET", "url": { "raw": "{{BASE_URL}}/reports?page=1&limit=10" } }
+        },
+        {
+          "name": "Create Report",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/reports" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"campaign_name\": \"Mamaearth Nov Campaign\", \"brand_name\": \"Mamaearth\", \"date_range_start\": \"2024-11-01T00:00:00.000Z\", \"date_range_end\": \"2024-11-30T00:00:00.000Z\", \"is_white_label\": false}"
+            }
+          }
+        },
+        {
+          "name": "Share Report",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{BASE_URL}}/reports/REPORT_ID/share" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Preferences",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/notifications/preferences" }
+          }
+        },
+        {
+          "name": "Update Preferences",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{BASE_URL}}/notifications/preferences" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"weekly_digest\": true, \"new_lead\": false}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "List Invoices",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{BASE_URL}}/billing/invoices?page=1&limit=20" }
+          }
+        }
+      ]
+    }
+  ]
+}

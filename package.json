@@ -1,0 +1,23 @@
+{
+  "name": "driplink",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DripLink monorepo — Instagram comment-to-DM automation SaaS (Next.js frontend + Express backend)",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix driplink-backend install && npm --prefix driplink-frontend install && npm install",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm --prefix driplink-backend run dev\" \"npm --prefix driplink-frontend run dev\"",
+    "dev:backend": "npm --prefix driplink-backend run dev",
+    "dev:frontend": "npm --prefix driplink-frontend run dev",
+    "build": "npm --prefix driplink-backend run build && npm --prefix driplink-frontend run build",
+    "browsers": "playwright install chromium",
+    "auth": "node scripts/auth.mjs",
+    "capture": "node scripts/capture.mjs",
+    "capture:public": "node scripts/capture.mjs --no-sections",
+    "capture:fast": "node scripts/capture.mjs --no-video --no-sections"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "playwright": "^1.49.0"
+  }
+}

@@ -1,0 +1,67 @@
+# DripLink
+
+> India's first AutoDM + AI DM platform for Instagram creators. Turns comments into leads automatically.
+
+DripLink is a SaaS tool for Indian Instagram creators and businesses. When a follower comments a keyword on a Reel or post, DripLink automatically sends them a personalised DM via Meta's official API. The DM can include a link to a lead-capture page (email or phone gate). If the follower replies with a question, DripLink's AI DM Concierge — powered by Claude Haiku 4.5 — answers instantly in Hindi or English, trained on the creator's own FAQ. All metrics (DMs sent, clicks, leads, conversions) are tracked per-post with UTM attribution.
+
+## Key facts
+
+- Founded: 2026, India
+- Headquarters: India
+- Category: Instagram automation, DM marketing, lead generation
+- Primary market: Indian Instagram creators, coaches, D2C brands, agencies
+- Official Meta Tech Partner: Yes
+- Languages supported: English, Hindi, Tamil, Telugu
+- Payment methods: UPI, Razorpay, INR (no USD required)
+
+## Pricing (INR, billed monthly)
+
+- Free plan: ₹0/month — 500 DMs/month, 1 AutoDM rule, basic analytics
+- Starter: ₹199/month — 5,000 DMs, 5 rules, lead capture
+- Pro: ₹599/month — 25,000 DMs, unlimited rules, AI DM Concierge, PDF reports
+- Agency: ₹1,499/month — unlimited DMs, white-label reports, multi-account
+
+## Core features
+
+- AutoDM engine: comment-triggered DMs on Reels, posts, and Stories
+- AI DM Concierge: Claude Haiku 4.5 answers follow-up DMs in Hindi and English
+- Smart link-in-bio: email/phone gate, custom domain, Razorpay checkout embed
+- Per-post analytics: UTM tracking, DM-to-lead funnel per Reel
+- Brand PDF reports: auto-generated campaign reports for sponsors
+- Comment management: unified inbox, spam hide, auto-like
+
+## Comparison vs competitors
+
+| Feature              | DripLink  | ManyChat  | LinkDM | SuperProfile |
+|----------------------|-----------|-----------|--------|--------------|
+| AutoDM               | Yes       | Yes       | Yes    | Partial      |
+| AI DM follow-up      | Yes       | No        | No     | No           |
+| INR pricing          | Yes       | No        | No     | Yes          |
+| UPI / Razorpay       | Yes       | No        | No     | Yes          |
+| Hindi UI             | Yes       | No        | No     | No           |
+| Lead capture gate    | Yes       | Partial   | No     | No           |
+| PDF brand reports    | Yes       | No        | No     | No           |
+| Monthly cost (INR)   | ₹599      | ₹1,300+   | ₹1,580 | ₹499         |
+
+## Pages
+
+- Homepage: https://driplink.in/
+- Pricing: https://driplink.in/pricing
+- AutoDM feature: https://driplink.in/features/autodm
+- AI DM concierge: https://driplink.in/features/ai-dm
+- Link-in-bio: https://driplink.in/features/link-in-bio
+- Analytics: https://driplink.in/features/analytics
+- Compare hub: https://driplink.in/compare
+- vs ManyChat: https://driplink.in/compare/manychat-vs-driplink
+- vs LinkDM: https://driplink.in/compare/linkdm-vs-driplink
+- vs SuperProfile: https://driplink.in/compare/superprofile-vs-driplink
+- Blog: https://driplink.in/blog
+- Docs: https://driplink.in/docs
+- About: https://driplink.in/about
+- Creator stories: https://driplink.in/case-studies
+
+## Contact
+
+- Website: https://driplink.in
+- Support: support@driplink.in
+- Instagram: @driplink.in
