@@ -651,7 +651,7 @@ Distributed under the **<!-- TODO: choose a license, e.g. MIT -->** License. See
 
 <div align="center">
 
-### Built with ❤️ in India for Instagram creators
+### Built with ❤️ for Instagram creators
 
 ⭐ **If you like this project, give it a star!** ⭐
 
